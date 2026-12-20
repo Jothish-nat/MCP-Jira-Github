@@ -31,13 +31,13 @@ Guidelines:
 Return ONLY the JSON object, no additional text or formatting.`
 
 export function buildPrompt(request: GenerateRequest): string {
-  const { storyTitle, acceptanceCriteria, description, additionalInfo } = request
+  const { storyTitle, summary, acceptanceCriteria, description, additionalInfo } = request
   
   let userPrompt = `Generate comprehensive test cases for the following user story:
 
 Story Title: ${storyTitle}
 
-Acceptance Criteria:
+${summary?.trim() ? `Summary:\n${summary.trim()}\n\n` : ''}Acceptance Criteria:
 ${acceptanceCriteria}
 `
 
